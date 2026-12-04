@@ -30,7 +30,7 @@ async function load() {
   }
 }
 
-function render(items, generatedAt) {
+function render(items, _generatedAt) {
   if (!items.length) {
     listEl.innerHTML = `<div class="empty">No stale, unlinked or unreviewed notes. Vault is healthy.</div>`;
     proofEl.innerHTML = `<h2>Proof</h2><div class="empty">—</div>`;

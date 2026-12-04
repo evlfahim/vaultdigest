@@ -12,7 +12,7 @@
     "build": "tsc -p tsconfig.json && cp -r src/web/public dist/web/public",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "tsc --noEmit",
+    "lint": "eslint .",
     "cli": "tsx src/cli/index.ts"
   },
   "engines": {
@@ -22,7 +22,11 @@
     "commander": "^12.1.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
