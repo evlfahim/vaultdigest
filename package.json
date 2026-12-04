@@ -1,0 +1,30 @@
+{
+  "name": "vaultdigest",
+  "version": "0.1.0",
+  "description": "Local-first vault digest: stale, unlinked and unreviewed notes into a 5-item action list with proof",
+  "type": "module",
+  "bin": {
+    "vaultdigest": "./dist/cli/index.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "cli": "tsx src/cli/index.ts"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

@@ -27,7 +27,7 @@ TypeScript + Node (commander), zero runtime deps for core; local web UI as a sta
 Core logic lives in a separate `core/` package (scan, score, fix, proof) with no Obsidian imports; the Obsidian plugin is a thin wrapper that calls the same functions via a bundled CLI or IPC, mirroring how Enzyme separates its CLI from the plugin
 
 ## Steps
-- [ ] 1. Scaffold npm project: package.json, tsconfig, vitest, src/core and src/cli directories
+- [x] 1. Scaffold npm project: package.json, tsconfig, vitest, src/core and src/cli directories
 - [ ] 2. Implement vault scanner: walk .md files, parse frontmatter, extract links and tags, record mtime and review markers
 - [ ] 3. Implement heuristic scorer: rank stale/unlinked/unreviewed notes, return top 5 with reasons
 - [ ] 4. Implement proof builder: per action, emit note path, age, link count, last review date, and one-line justification
