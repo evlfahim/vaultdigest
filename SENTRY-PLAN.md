@@ -30,7 +30,7 @@ Core logic lives in a separate `core/` package (scan, score, fix, proof) with no
 - [x] 1. Scaffold npm project: package.json, tsconfig, vitest, src/core and src/cli directories
 - [x] 2. Implement vault scanner: walk .md files, parse frontmatter, extract links and tags, record mtime and review markers
 - [x] 3. Implement heuristic scorer: rank stale/unlinked/unreviewed notes, return top 5 with reasons
-- [ ] 4. Implement proof builder: per action, emit note path, age, link count, last review date, and one-line justification
+- [x] 4. Implement proof builder: per action, emit note path, age, link count, last review date, and one-line justification
 - [ ] 5. Implement one-click fixes: open note, add review tag, create backlink stub, mark reviewed — each as a pure file operation returning a diff
 - [ ] 6. Add CLI: `vaultdigest scan` (markdown/JSON output) and `vaultdigest fix <id>`
 - [ ] 7. Add local web UI: tiny Node server serving a static page that lists the 5 actions with fix buttons and proof panel
