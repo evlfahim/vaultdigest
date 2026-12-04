@@ -5,6 +5,7 @@ import { scanVault } from "../core/scanner.js";
 import { scoreVault, type ActionItem } from "../core/scorer.js";
 import { buildProofs, formatProofLine } from "../core/proof.js";
 import { applyFix, type FixType } from "../core/fixes.js";
+import { startServer } from "../web/server.js";
 
 const program = new Command();
 
@@ -82,6 +83,20 @@ program
     if (result.note) console.log(`note: ${result.note}`);
     if (result.changed) console.log("changed: yes");
     else console.log("changed: no");
+  });
+
+program
+  .command("web")
+  .description("Start the local web UI")
+  .option("--vault <path>", "vault root path", ".")
+  .option("--port <n>", "port", "4317")
+  .option("--host <host>", "host", "127.0.0.1")
+  .action(async (opts) => {
+    const vault = path.resolve(opts.vault);
+    const { url } = await startServer({ vault, port: Number(opts.port), host: opts.host });
+    console.log(`VaultDigest web UI: ${url}`);
+    console.log(`Vault: ${vault}`);
+    console.log("Press Ctrl+C to stop.");
   });
 
 program.parseAsync().catch((err) => {

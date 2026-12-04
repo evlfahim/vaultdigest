@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultDigest</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <h1>VaultDigest</h1>
+  <p class="sub">Local-first vault digest — stale, unlinked and unreviewed notes</p>
+  <form id="controls">
+    <label>Vault <input id="vault" type="text" placeholder="./vault" size="40"></label>
+    <label>Limit <input id="limit" type="number" value="5" min="1" max="50"></label>
+    <label>Stale days <input id="staleDays" type="number" value="30" min="1"></label>
+    <button type="submit">Refresh</button>
+  </form>
+</header>
+<main>
+  <section id="list" aria-live="polite"></section>
+  <section id="proof" class="proof-panel"></section>
+</main>
+<footer><small>Local-first · no network · <span id="status"></span></small></footer>
+<script src="/app.js"></script>
+</body>
+</html>
