@@ -62,3 +62,49 @@ describe("web server", () => {
     expect(res.status).toBe(400);
   });
 });
+
+describe("web API extras", () => {
+  let server: Server;
+  let base: string;
+  beforeAll(async () => {
+    server = createServer(fixture);
+    await new Promise<void>((r) => server.listen(0, "127.0.0.1", r));
+    const addr = server.address();
+    const port = typeof addr === "object" && addr ? addr.port : 0;
+    base = `http://127.0.0.1:${port}`;
+  });
+  afterAll(async () => { await new Promise((r) => server.close(r)); });
+
+  it("GET /api/health returns ok", async () => {
+    const res = await fetch(`${base}/api/health`);
+    expect(res.status).toBe(200);
+    expect((await res.json()).ok).toBe(true);
+  });
+
+  it("GET /api/actions honors limit param", async () => {
+    const res = await fetch(`${base}/api/actions?limit=2`);
+    const data = await res.json();
+    expect(data.items.length).toBeLessThanOrEqual(2);
+  });
+
+  it("POST /api/fix with missing path returns 400", async () => {
+    const res = await fetch(`${base}/api/fix`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fix: "open" })
+    });
+    expect(res.status).toBe(400);
+  });
+
+  it("POST /api/fix with unknown note returns 404", async () => {
+    const res = await fetch(`${base}/api/fix`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path: "nope.md", fix: "open" })
+    });
+    expect(res.status).toBe(404);
+  });
+
+  it("static path traversal is blocked", async () => {
+    const res = await fetch(`${base}/../package.json`);
+    expect([403, 404]).toContain(res.status);
+  });
+});

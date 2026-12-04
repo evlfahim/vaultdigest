@@ -88,9 +88,16 @@ async function doFix(path, fix, btn) {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || res.statusText);
-    const diffEl = document.getElementById("diff");
-    if (diffEl) diffEl.textContent = `${data.result.fix}: ${data.result.diff}${data.result.note ? "\n" + data.result.note : ""}`;
     await load();
+    showProof(path);
+    const diffEl = document.getElementById("diff");
+    if (diffEl) {
+      const r = data.result;
+      diffEl.innerHTML = `<strong>${escapeHtml(r.fix)}</strong>: ${escapeHtml(r.diff)}` +
+        (r.note ? `<div class="note">${escapeHtml(r.note)}</div>` : "") +
+        (r.before != null ? `<pre class="before">${escapeHtml(r.before)}</pre>` : "") +
+        (r.after != null ? `<pre class="after">${escapeHtml(r.after)}</pre>` : "");
+    }
   } catch (err) {
     alert(err.message);
   } finally {

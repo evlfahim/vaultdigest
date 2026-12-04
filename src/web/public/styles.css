@@ -30,3 +30,7 @@ main { display:grid; grid-template-columns: 1.2fr 1fr; gap:16px; padding:16px 28
 .empty { color:var(--muted); padding:24px; text-align:center; }
 footer { padding:12px 28px; color:var(--muted); border-top:1px solid var(--border); }
 .diff { font-family: ui-monospace, monospace; font-size:.8rem; color:var(--accent); margin-top:8px; white-space:pre-wrap; }
+.diff .note { color:var(--muted); margin-top:4px; }
+.diff pre { background:#0b0d12; border:1px solid var(--border); border-radius:6px; padding:8px; margin:6px 0 0; max-height:180px; overflow:auto; font-size:.72rem; white-space:pre-wrap; }
+.diff pre.before { color:var(--muted); }
+.diff pre.after { color:var(--accent); }
