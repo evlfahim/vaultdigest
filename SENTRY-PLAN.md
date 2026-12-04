@@ -37,4 +37,4 @@ Core logic lives in a separate `core/` package (scan, score, fix, proof) with no
 - [x] 8. Wire web UI to core via a local JSON API (no framework)
 - [x] 9. Write tests: scanner on fixture vault, scorer ranking, fix operations, proof output
 - [x] 10. Add CI workflow: typecheck, lint, tests on push
-- [ ] 11. Write README: install, run CLI, run web UI, and how to wrap as an Obsidian plugin
+- [x] 11. Write README: install, run CLI, run web UI, and how to wrap as an Obsidian plugin
