@@ -1,0 +1,1 @@
+- 2026-12-05 02:37 Step 1 done: Scaffolded npm project: package.json (commander dep, vitest/tsx/typescript devDeps, bin vaultdigest), tsconfig (NodeNext, strict, dist output), vitest.config.ts, src/core and src/cli directories with placeholder entry files, smoke test. Verified: npm install, typecheck, build (dist/cli + dist/core), and vitest run all pass.
